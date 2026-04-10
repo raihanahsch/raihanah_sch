@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sekolah Raihanah – Islamic Homeschooling Bogor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  /* ── PALETTE: WHITE · BLACK · GREEN ── */
+  :root {
+    --black:        #0A0A0A;
+    --black-card:   #161616;
+    --black-card2:  #1C1C1C;
+    --white:        #FFFFFF;
+    --white-off:    #F6FAF6;
+    --white-dim:    rgba(255,255,255,0.65);
+    --white-faint:  rgba(255,255,255,0.3);
+    --green:        #2EA050;
+    --green-dark:   #1B6B33;
+    --green-light:  #3DC468;
+    --green-pale:   #E5F4EB;
+    --green-glass:  rgba(46,160,80,0.12);
+    --green-border: rgba(46,160,80,0.28);
+    --text:         #0A0A0A;
+    --muted:        #5A5A5A;
+    --border:       #D5EAD9;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--white);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;overflow-x:hidden}
+
+  /* ══════════════════════════════════════
+     NAV
+  ══════════════════════════════════════ */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 5vw;height:68px;
+    background:rgba(10,10,10,0.96);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(46,160,80,0.18);
+  }
+  .nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .nav-logo{height:46px;width:46px;object-fit:contain;border-radius:5px}
+  .nav-name{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--white);line-height:1.15}
+  .nav-name small{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.57rem;color:var(--green-light);letter-spacing:.1em;text-transform:uppercase;font-style:normal}
+  .nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+  .nav-links a{color:rgba(255,255,255,.68);text-decoration:none;font-size:.8rem;font-weight:600;letter-spacing:.02em;transition:color .2s}
+  .nav-links a:hover{color:var(--green-light)}
+  .nav-cta{background:var(--green)!important;color:var(--white)!important;padding:8px 20px;border-radius:20px;font-weight:700!important;transition:background .2s!important}
+  .nav-cta:hover{background:var(--green-light)!important}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px}
+  .hamburger span{width:24px;height:2px;background:var(--white);border-radius:2px}
+
+  /* ══════════════════════════════════════
+     MOBILE NAV
+  ══════════════════════════════════════ */
+  .mobile-nav{
+    display:none;position:fixed;inset:68px 0 0;
+    background:rgba(10,10,10,.99);z-index:99;
+    flex-direction:column;align-items:center;justify-content:center;gap:28px;
+  }
+  .mobile-nav.open{display:flex}
+  .mobile-nav a{color:var(--white);font-size:1.3rem;text-decoration:none;font-family:'DM Serif Display',serif;transition:color .2s}
+  .mobile-nav a:hover,.mobile-nav a.accent{color:var(--green-light)}
+
+  /* ══════════════════════════════════════
+     HERO
+  ══════════════════════════════════════ */
+  .hero{
+    min-height:100vh;background:var(--black);
+    display:flex;align-items:center;
+    padding:100px 5vw 70px;
+    position:relative;overflow:hidden;
+  }
+  /* green glow */
+  .hero::before{
+    content:'';position:absolute;top:-20%;right:-8%;
+    width:700px;height:700px;border-radius:50%;
+    background:radial-gradient(circle,rgba(46,160,80,.18) 0%,transparent 65%);
+    pointer-events:none;
+  }
+  /* big faded logo watermark */
+  .hero-watermark{
+    position:absolute;top:50%;right:3%;transform:translateY(-50%);
+    width:clamp(260px,36vw,500px);opacity:.06;
+    pointer-events:none;user-select:none;
+  }
+  .hero-content{position:relative;z-index:1;max-width:620px}
+
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--green-glass);border:1px solid var(--green-border);
+    border-radius:20px;padding:6px 16px;
+    color:var(--green-light);font-size:.72rem;font-weight:700;
+    letter-spacing:.12em;text-transform:uppercase;margin-bottom:28px;
+    animation:fadeUp .7s ease both;
+  }
+  .hero-title{
+    font-family:'DM Serif Display',serif;
+    font-size:clamp(48px,8.5vw,106px);color:var(--white);line-height:.93;
+    margin-bottom:22px;animation:fadeUp .7s .1s ease both;opacity:0;
+  }
+  .hero-title span{color:var(--green-light);font-style:italic;display:block}
+  .hero-sub{
+    font-size:clamp(.9rem,1.4vw,1.08rem);color:var(--white-dim);
+    line-height:1.75;max-width:500px;margin-bottom:40px;
+    animation:fadeUp .7s .2s ease both;opacity:0;
+  }
+  .hero-btns{display:flex;flex-wrap:wrap;gap:12px;animation:fadeUp .7s .3s ease both;opacity:0}
+
+  .btn-green{
+    background:var(--green);color:var(--white);
+    font-weight:700;font-size:.88rem;padding:14px 32px;border-radius:40px;
+    text-decoration:none;border:none;cursor:pointer;
+    transition:background .2s,transform .2s;
+    box-shadow:0 4px 22px rgba(46,160,80,.35);
+  }
+  .btn-green:hover{background:var(--green-light);transform:translateY(-2px)}
+  .btn-ghost{
+    background:transparent;color:var(--white);font-weight:600;font-size:.88rem;
+    padding:14px 32px;border-radius:40px;text-decoration:none;
+    border:1.5px solid rgba(255,255,255,.22);cursor:pointer;transition:all .2s;
+  }
+  .btn-ghost:hover{border-color:var(--green);color:var(--green-light)}
+
+  .hero-stats{
+    display:flex;gap:44px;margin-top:58px;flex-wrap:wrap;
+    border-top:1px solid rgba(255,255,255,.08);padding-top:34px;
+    animation:fadeUp .7s .4s ease both;opacity:0;
+  }
+  .stat-num{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--green-light)}
+  .stat-lbl{font-size:.7rem;color:var(--white-faint);text-transform:uppercase;letter-spacing:.08em;margin-top:3px}
+
+  .scroll-cue{
+    position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    animation:bounce 2s infinite;
+  }
+  .scroll-cue span{font-size:.6rem;color:rgba(255,255,255,.28);letter-spacing:.1em;text-transform:uppercase}
+  .scroll-arrow{width:18px;height:18px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg)}
+
+  /* ══════════════════════════════════════
+     BISMILLAH STRIP
+  ══════════════════════════════════════ */
+  .bsmllh{
+    background:var(--green);padding:22px 5vw;text-align:center;
+    font-family:'Amiri',serif;font-size:clamp(1.5rem,3.5vw,2.4rem);
+    color:var(--white);letter-spacing:.04em;
+  }
+
+  /* ══════════════════════════════════════
+     SHARED
+  ══════════════════════════════════════ */
+  section{padding:90px 5vw}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:.68rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--green);margin-bottom:14px;
+  }
+  .eyebrow::before{content:'';width:22px;height:2px;background:var(--green)}
+  .eyebrow.lt{color:var(--green-light)}
+  .eyebrow.lt::before{background:var(--green-light)}
+
+  .sec-title{
+    font-family:'DM Serif Display',serif;
+    font-size:clamp(2rem,4vw,3.1rem);line-height:1.1;
+    margin-bottom:18px;color:var(--black);
+  }
+  .sec-title em{color:var(--green);font-style:italic}
+  .sec-title.lt{color:var(--white)}
+  .sec-title.lt em{color:var(--green-light)}
+  .sec-desc{font-size:.94rem;color:var(--muted);line-height:1.75;max-width:540px}
+  .sec-desc.lt{color:var(--white-dim)}
+
+  /* ══════════════════════════════════════
+     TENTANG
+  ══════════════════════════════════════ */
+  #tentang{
+    background:var(--white-off);
+    display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+  }
+  .t-visual{position:relative}
+  .t-card{
+    background:var(--black);border-radius:22px;padding:42px 36px;
+    position:relative;overflow:hidden;border:1px solid #1e1e1e;
+  }
+  .t-card::before{
+    content:'';position:absolute;top:0;right:0;
+    width:160px;height:160px;border-radius:0 22px 0 100%;
+    background:var(--green-dark);opacity:.75;
+  }
+  .t-year{font-family:'DM Serif Display',serif;font-size:4.8rem;color:var(--green-light);line-height:1;position:relative;z-index:1}
+  .t-year-lbl{font-size:.7rem;color:rgba(255,255,255,.38);letter-spacing:.1em;text-transform:uppercase;margin-bottom:26px;position:relative;z-index:1}
+  .t-card-logo{
+    width:100px;object-fit:contain;display:block;
+    border-top:1px solid rgba(255,255,255,.08);padding-top:22px;
+    position:relative;z-index:1;
+  }
+  .t-badge{
+    position:absolute;bottom:-16px;right:-16px;
+    background:var(--green);width:105px;height:105px;border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    box-shadow:0 8px 26px rgba(46,160,80,.4);text-align:center;
+  }
+  .t-badge strong{font-family:'DM Serif Display',serif;font-size:1.9rem;color:var(--white);line-height:1}
+  .t-badge span{font-size:.56rem;color:rgba(255,255,255,.8);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+  .t-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--green-pale);border:1px solid var(--border);
+    border-radius:10px;padding:10px 16px;margin-top:18px;
+    font-size:.76rem;color:var(--green-dark);font-weight:600;
+  }
+
+  /* ══════════════════════════════════════
+     VISI MISI
+  ══════════════════════════════════════ */
+  #visimisi{background:var(--black)}
+  .vm-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:50px}
+  .vm-card{border-radius:20px;padding:34px 28px;transition:transform .3s}
+  .vm-card:hover{transform:translateY(-4px)}
+  .vm-visi{background:var(--green)}
+  .vm-misi{background:var(--black-card);border:1px solid #242424}
+  .vm-tag{font-size:.62rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:12px}
+  .vm-visi .vm-tag{color:rgba(255,255,255,.75)}
+  .vm-title{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--white);margin-bottom:12px;line-height:1.25}
+  .vm-body{font-size:.84rem;color:rgba(255,255,255,.72);line-height:1.75}
+  .vm-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .vm-list li{display:flex;gap:12px;align-items:flex-start;font-size:.84rem;color:rgba(255,255,255,.72);line-height:1.65}
+  .vm-list li::before{content:'◆';color:var(--green-light);font-size:.48rem;margin-top:7px;flex-shrink:0}
+
+  /* ══════════════════════════════════════
+     PROGRAM
+  ══════════════════════════════════════ */
+  #program{background:var(--white)}
+  .prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
+  .prog-card{
+    background:var(--white-off);border:1.5px solid var(--border);
+    border-radius:18px;padding:28px 24px;
+    position:relative;overflow:hidden;transition:all .3s;
+  }
+  .prog-card::after{
+    content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+    background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .prog-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.06);border-color:var(--green)}
+  .prog-card:hover::after{transform:scaleX(1)}
+  .prog-icon{font-size:1.7rem;margin-bottom:14px}
+  .prog-name{font-family:'DM Serif Display',serif;font-size:1.18rem;margin-bottom:9px;color:var(--black)}
+  .prog-desc{font-size:.79rem;color:var(--muted);line-height:1.7}
+  .prog-tag{
+    display:inline-block;margin-top:13px;
+    background:var(--green-pale);color:var(--green-dark);
+    font-size:.63rem;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;padding:4px 12px;border-radius:20px;
+  }
+
+  /* ══════════════════════════════════════
+     JADWAL
+  ══════════════════════════════════════ */
+  #jadwal{background:var(--black)}
+  .jadwal-wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:50px;align-items:start}
+  .jtable{background:var(--black-card);border-radius:16px;overflow:hidden;border:1px solid #232323}
+  .jrow{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #202020}
+  .jrow:last-child{border-bottom:none}
+  .jrow:hover{background:var(--black-card2)}
+  .jcell{padding:15px 20px;font-size:.82rem;color:rgba(255,255,255,.72);border-right:1px solid #202020}
+  .jcell:last-child{border-right:none}
+  .jcell.hdr{background:var(--green-dark);font-size:.65rem;font-weight:700;color:rgba(255,255,255,.9);letter-spacing:.1em;text-transform:uppercase}
+  .jcell.day{font-weight:600;color:var(--white)}
+  .mbox{background:var(--black-card);border-radius:16px;padding:28px;border:1px solid #232323}
+  .mbox h3{font-family:'DM Serif Display',serif;color:var(--white);font-size:1.3rem;margin-bottom:20px}
+  .mcat{margin-bottom:18px}
+  .mcat-lbl{font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green-light);margin-bottom:9px}
+  .tag-row{display:flex;flex-wrap:wrap;gap:6px}
+  .mtag{background:rgba(46,160,80,.1);color:rgba(255,255,255,.72);border:1px solid rgba(46,160,80,.2);font-size:.71rem;padding:4px 11px;border-radius:9px}
+
+  /* ══════════════════════════════════════
+     KEUNGGULAN
+  ══════════════════════════════════════ */
+  #keunggulan{background:var(--white-off)}
+  .keu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:50px}
+  .keu-card{
+    display:flex;gap:18px;align-items:flex-start;
+    padding:24px 22px;border-radius:16px;
+    background:var(--white);border:1.5px solid var(--border);transition:all .3s;
+  }
+  .keu-card:hover{border-color:var(--green);box-shadow:0 8px 24px rgba(0,0,0,.06)}
+  .keu-num{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--green);line-height:1;flex-shrink:0;width:40px}
+  .keu-card h4{font-weight:700;font-size:.9rem;margin-bottom:4px;color:var(--black)}
+  .keu-card p{font-size:.79rem;color:var(--muted);line-height:1.65}
+
+  /* ══════════════════════════════════════
+     PENDAFTARAN
+  ══════════════════════════════════════ */
+  #pendaftaran{
+    background:var(--black);text-align:center;
+    position:relative;overflow:hidden;
+  }
+  #pendaftaran::before{
+    content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:700px;height:700px;border-radius:50%;
+    background:radial-gradient(circle,rgba(46,160,80,.14) 0%,transparent 65%);
+    pointer-events:none;
+  }
+  .daftar-logo{width:76px;margin:0 auto 24px;display:block;position:relative;z-index:1}
+  .daftar-arabic{
+    font-family:'Amiri',serif;
+    font-size:clamp(1.5rem,3.2vw,2.6rem);color:var(--green-light);
+    margin:8px 0 4px;position:relative;z-index:1;
+  }
+  .daftar-cards{
+    display:grid;grid-template-columns:1fr 1fr;gap:18px;
+    max-width:660px;margin:40px auto 0;position:relative;z-index:1;
+  }
+  .daftar-card{
+    background:var(--black-card);border:1.5px solid #242424;
+    border-radius:20px;padding:36px 28px;transition:all .3s;
+  }
+  .daftar-card:hover{border-color:var(--green);transform:translateY(-4px)}
+  .dlevel{font-size:.62rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--green-light);margin-bottom:8px}
+  .dtitle{font-family:'DM Serif Display',serif;font-size:2.1rem;color:var(--white);margin-bottom:5px}
+  .dsub{font-size:.73rem;color:rgba(255,255,255,.4);margin-bottom:24px}
+  .btn-daftar{
+    display:block;background:var(--green);color:var(--white);
+    font-weight:700;font-size:.84rem;padding:13px 20px;
+    border-radius:12px;text-decoration:none;transition:background .2s;
+  }
+  .btn-daftar:hover{background:var(--green-light)}
+
+  /* ══════════════════════════════════════
+     KONTAK
+  ══════════════════════════════════════ */
+  #kontak{background:var(--white)}
+  .kontak-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;margin-top:50px;align-items:start}
+  .kontak-list{display:flex;flex-direction:column;gap:14px}
+  .kontak-item{
+    display:flex;gap:15px;align-items:flex-start;
+    padding:18px;border-radius:14px;
+    background:var(--white-off);border:1.5px solid var(--border);transition:border-color .2s;
+  }
+  .kontak-item:hover{border-color:var(--green)}
+  .kontak-icon{width:42px;height:42px;border-radius:11px;background:var(--green-pale);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+  .kontak-lbl{font-size:.63rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+  .kontak-val{font-size:.86rem;font-weight:600;color:var(--black);line-height:1.5}
+  .kontak-val a{color:var(--green-dark);text-decoration:none}
+  .kontak-val a:hover{text-decoration:underline}
+  .map-box{
+    background:var(--black);border-radius:20px;aspect-ratio:4/3;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:16px;border:1.5px solid #1e1e1e;text-align:center;padding:28px;
+  }
+  .map-box h4{font-family:'DM Serif Display',serif;color:var(--white);font-size:1.1rem}
+  .map-box p{font-size:.78rem;color:rgba(255,255,255,.42);line-height:1.65}
+  .map-box a{
+    margin-top:6px;display:inline-block;
+    background:var(--green);color:var(--white);
+    font-weight:700;font-size:.78rem;padding:9px 20px;
+    border-radius:20px;text-decoration:none;transition:background .2s;
+  }
+  .map-box a:hover{background:var(--green-light)}
+
+  /* ══════════════════════════════════════
+     FOOTER
+  ══════════════════════════════════════ */
+  footer{background:var(--black);padding:48px 5vw 28px;border-top:1px solid rgba(46,160,80,.12)}
+  .footer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:36px;flex-wrap:wrap;padding-bottom:34px;border-bottom:1px solid #1a1a1a}
+  .footer-logo{height:58px;object-fit:contain;display:block;margin-bottom:10px}
+  .footer-brand-name{font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--white)}
+  .footer-tag{font-size:.74rem;color:rgba(255,255,255,.38);max-width:210px;line-height:1.6;margin-top:5px}
+  .fcol h5{font-size:.62rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--green-light);margin-bottom:13px}
+  .fcol ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .fcol a{color:rgba(255,255,255,.48);font-size:.81rem;text-decoration:none;transition:color .2s}
+  .fcol a:hover{color:var(--green-light)}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;flex-wrap:wrap;gap:10px}
+  .footer-copy{font-size:.7rem;color:rgba(255,255,255,.22)}
+  .footer-mudir{font-size:.7rem;color:rgba(255,255,255,.32);text-align:right}
+
+  /* ══════════════════════════════════════
+     WA FLOAT
+  ══════════════════════════════════════ */
+  .wa-float{
+    position:fixed;bottom:24px;right:24px;z-index:200;
+    width:54px;height:54px;border-radius:50%;background:#25D366;
+    display:flex;align-items:center;justify-content:center;font-size:1.45rem;
+    text-decoration:none;box-shadow:0 4px 18px rgba(37,211,102,.45);
+    transition:transform .2s,box-shadow .2s;
+    animation:fadeUp 1s .8s ease both;
+  }
+  .wa-float:hover{transform:scale(1.1);box-shadow:0 8px 26px rgba(37,211,102,.55)}
+
+  /* ══════════════════════════════════════
+     ANIMATIONS & SCROLL REVEAL
+  ══════════════════════════════════════ */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  /* ══════════════════════════════════════
+     RESPONSIVE
+  ══════════════════════════════════════ */
+  @media(max-width:920px){
+    .nav-links{display:none}
+    .hamburger{display:flex}
+    #tentang{grid-template-columns:1fr;gap:40px}
+    .vm-grid{grid-template-columns:1fr}
+    .prog-grid{grid-template-columns:1fr 1fr}
+    .jadwal-wrap{grid-template-columns:1fr}
+    .keu-grid{grid-template-columns:1fr}
+    .daftar-cards{grid-template-columns:1fr;max-width:340px}
+    .kontak-grid{grid-template-columns:1fr}
+    .footer-top{flex-direction:column}
+    .footer-bottom{flex-direction:column}
+    .footer-mudir{text-align:left}
+  }
+  @media(max-width:560px){
+    section{padding:70px 5vw}
+    .prog-grid{grid-template-columns:1fr}
+    .hero-stats{gap:24px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a class="nav-brand" href="#">
+    <img class="nav-logo" src="logo.png" alt="Sekolah Raihanah Logo">
+    <div class="nav-name">Sekolah Raihanah <small>Islamic Homeschooling · Bogor</small></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#visimisi">Visi & Misi</a></li>
+    <li><a href="#program">Program</a></li>
+    <li><a href="#jadwal">Jadwal</a></li>
+    <li><a href="#keunggulan">Keunggulan</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+    <li><a href="#pendaftaran" class="nav-cta">Daftar Sekarang</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#tentang"     onclick="toggleNav()">Tentang Kami</a>
+  <a href="#visimisi"    onclick="toggleNav()">Visi & Misi</a>
+  <a href="#program"     onclick="toggleNav()">Program</a>
+  <a href="#jadwal"      onclick="toggleNav()">Jadwal</a>
+  <a href="#keunggulan"  onclick="toggleNav()">Keunggulan</a>
+  <a href="#kontak"      onclick="toggleNav()">Kontak</a>
+  <a href="#pendaftaran" onclick="toggleNav()" class="accent">Daftar Sekarang</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="hero">
+  <img class="hero-watermark" src="logo.png" alt="">
+
+  <div class="hero-content">
+    <div class="hero-badge">✦ &nbsp;Sekolah Islam Semi Formal · Kota Bogor</div>
+
+    <h1 class="hero-title" style="opacity:0">
+      Sekolah<br><span>Raihanah</span>
+    </h1>
+
+    <p class="hero-sub" style="opacity:0">
+      Homeschooling Islami setingkat SMP & SMA yang berfokus pada
+      Ilmu Agama Islam dan Bahasa Arab — mencetak generasi Muslim/ah
+      yang beriman, berilmu, dan berakhlak mulia di Kota Bogor.
+    </p>
+
+    <div class="hero-btns" style="opacity:0">
+      <a href="#pendaftaran" class="btn-green">Daftar Sekarang ✦</a>
+      <a href="#tentang"     class="btn-ghost">Pelajari Lebih Lanjut</a>
+    </div>
+
+    <div class="hero-stats" style="opacity:0">
+      <div><div class="stat-num">2010</div><div class="stat-lbl">Tahun Berdiri</div></div>
+      <div><div class="stat-num">SMP & SMA</div><div class="stat-lbl">Jenjang Tersedia</div></div>
+      <div><div class="stat-num">LIPIA+</div><div class="stat-lbl">Alumni Melanjutkan Studi</div></div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ══ BISMILLAH ══ -->
+<div class="bsmllh">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+
+<!-- ══ TENTANG ══ -->
+<section id="tentang">
+  <div class="t-visual reveal">
+    <div class="t-card">
+      <div class="t-year">2010</div>
+      <div class="t-year-lbl">Tahun Yayasan Berdiri · Pekanbaru, Riau</div>
+      <img class="t-card-logo" src="logo.png" alt="Raihanah Logo">
+    </div>
+    <div class="t-badge"><strong>15+</strong><span>Tahun Pengalaman</span></div>
+    <div class="t-pill">✅ &nbsp;Akta Notaris No. 3 · 14 Juni 2010</div>
+  </div>
+
+  <div class="reveal" style="transition-delay:.15s">
+    <div class="eyebrow">Tentang Kami</div>
+    <h2 class="sec-title">Yayasan <em>Pengembangan</em><br>Pendidikan Keluarga Raihanah</h2>
+    <p class="sec-desc">
+      Lembaga nirlaba yang berkantor pusat di Kota Pekanbaru, Riau. Kami berkomitmen memberikan pendidikan berkualitas bagi seluruh anggota keluarga Muslim — dari anak-anak hingga dewasa.
+    </p>
+    <br>
+    <p class="sec-desc">
+      Saat ini Yayasan Raihanah mengoperasikan Taman Bermain, Raudhatul Athfal, Lembaga Pelatihan Bahasa Arab, Sekolah Kepandaian Putri, dan <strong>Sekolah Rumah (Homeschooling) setingkat SMP dan SMA</strong> di Kota Bogor.
+    </p>
+    <br>
+    <div class="t-pill">🏛️ &nbsp;Dipimpin oleh Ust. Muhammad Syaifullah Maslul, Lc. MA &nbsp;(Alumni LIPIA Jakarta)</div>
+    <br>
+    <div class="t-pill">📚 &nbsp;Tenaga Pengajar: Alumni LIPIA, STAI Ali bin Abi Thalib, IPB, ITB, Unisba & Pesantren</div>
+  </div>
+</section>
+
+<!-- ══ VISI MISI ══ -->
+<section id="visimisi">
+  <div style="max-width:580px">
+    <div class="eyebrow lt">Arah & Tujuan</div>
+    <h2 class="sec-title lt">Visi & Misi <em>Kami</em></h2>
+  </div>
+  <div class="vm-grid">
+    <div class="vm-card vm-visi reveal">
+      <div class="vm-tag">✦ VISI</div>
+      <h3 class="vm-title">Unggul, Beriman &amp; Berakhlak Mulia</h3>
+      <p class="vm-body">Menjadi Lembaga Pendidikan yang unggul, dan menghasilkan generasi Muslim/ah yang beriman, bertakwa, berilmu, dan berakhlak mulia.</p>
+    </div>
+    <div class="vm-card vm-misi reveal" style="transition-delay:.15s">
+      <div class="vm-tag">✦ MISI</div>
+      <h3 class="vm-title">Langkah Nyata Kami</h3>
+      <ul class="vm-list">
+        <li>Memfasilitasi kegiatan Pendidikan agama berkualitas yang nyaman dan berkemajuan bagi seluruh elemen Pendidikan.</li>
+        <li>Mendidik dan menerapkan prinsip agama yang berdasarkan Al-Qur'an dan Sunnah dengan pemahaman generasi terbaik Islam.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROGRAM ══ -->
+<section id="program">
+  <div class="eyebrow reveal">Program Pendidikan</div>
+  <h2 class="sec-title reveal" style="transition-delay:.1s">Materi <em>Unggulan</em><br>Sekolah Raihanah</h2>
+  <p class="sec-desc reveal" style="transition-delay:.2s">Fokus pada pengembangan Ilmu Agama Islam dan Bahasa Arab untuk mempersiapkan generasi Muslim/ah yang bertakwa dan berkualitas.</p>
+  <div class="prog-grid">
+    <div class="prog-card reveal"><div class="prog-icon">📖</div><div class="prog-name">Ilmu Diniyyah</div><p class="prog-desc">Aqidah, Fikih, Ushul Fikih, Hadits, Tafsir, Ushul Tafsir, Mustholah Hadits, Qowaid Fikhiyyah, Faroid, dan lainnya.</p><span class="prog-tag">Agama Islam</span></div>
+    <div class="prog-card reveal" style="transition-delay:.08s"><div class="prog-icon">🌙</div><div class="prog-name">Bahasa Arab</div><p class="prog-desc">Nahwu, Sharaf, Balaghoh, Khat, Hiwar, dan berbagai cabang ilmu Bahasa Arab yang komprehensif.</p><span class="prog-tag">Bahasa Arab</span></div>
+    <div class="prog-card reveal" style="transition-delay:.16s"><div class="prog-icon">🎓</div><div class="prog-name">Ijazah Kesetaraan</div><p class="prog-desc">Ujian kelulusan kesetaraan Paket B (SMP) & Paket C (SMA) dari Kemendiknas RI — sah untuk melanjutkan ke perguruan tinggi.</p><span class="prog-tag">Resmi Diknas</span></div>
+    <div class="prog-card reveal"><div class="prog-icon">🏆</div><div class="prog-name">Ekstrakurikuler</div><p class="prog-desc">Setiap Jumat 08.00–12.00, siswa mengembangkan kreativitas, kemampuan berpikir kritis, dan kapasitas diri.</p><span class="prog-tag">Pengembangan Diri</span></div>
+    <div class="prog-card reveal" style="transition-delay:.08s"><div class="prog-icon">📜</div><div class="prog-name">Jenjang SMP</div><p class="prog-desc">Program setingkat SMP berdasarkan Permendikbud 129 Tahun 2014. Fleksibel dan kondusif untuk belajar.</p><span class="prog-tag">Paket B</span></div>
+    <div class="prog-card reveal" style="transition-delay:.16s"><div class="prog-icon">⭐</div><div class="prog-name">Jenjang SMA</div><p class="prog-desc">Program setingkat SMA. Alumni telah berhasil masuk LIPIA Jakarta dan berbagai perguruan tinggi dalam negeri.</p><span class="prog-tag">Paket C</span></div>
+  </div>
+</section>
+
+<!-- ══ JADWAL ══ -->
+<section id="jadwal">
+  <div class="eyebrow lt reveal">Informasi Waktu</div>
+  <h2 class="sec-title lt reveal" style="transition-delay:.1s">Jadwal <em>Belajar</em></h2>
+  <p class="sec-desc lt reveal" style="transition-delay:.2s">Waktu belajar yang fleksibel dan terstruktur, mendukung suasana pembelajaran yang kondusif.</p>
+  <div class="jadwal-wrap">
+    <div class="reveal">
+      <div class="jtable">
+        <div class="jrow"><div class="jcell hdr">Hari</div><div class="jcell hdr">Waktu</div></div>
+        <div class="jrow"><div class="jcell day">Senin – Kamis</div><div class="jcell">08.00 – Dzuhur</div></div>
+        <div class="jrow"><div class="jcell day">Jumat</div><div class="jcell">08.00 – 12.00<br><span style="font-size:.68rem;opacity:.5">(Ekstrakurikuler)</span></div></div>
+        <div class="jrow"><div class="jcell day">Sabtu – Ahad</div><div class="jcell" style="color:rgba(255,255,255,.28);font-style:italic">Libur</div></div>
+      </div>
+    </div>
+    <div class="mbox reveal" style="transition-delay:.15s">
+      <h3>Materi Pembelajaran</h3>
+      <div class="mcat">
+        <div class="mcat-lbl">📖 Diniyyah</div>
+        <div class="tag-row">
+          <span class="mtag">Aqidah</span><span class="mtag">Fikih</span><span class="mtag">Ushul Fikih</span>
+          <span class="mtag">Hadits</span><span class="mtag">Tafsir</span><span class="mtag">Ushul Tafsir</span>
+          <span class="mtag">Mustholah Hadits</span><span class="mtag">Qowaid Fikhiyyah</span><span class="mtag">Faroid</span>
+        </div>
+      </div>
+      <div class="mcat">
+        <div class="mcat-lbl">🌙 Bahasa Arab</div>
+        <div class="tag-row">
+          <span class="mtag">Bahasa Arab</span><span class="mtag">Nahwu</span><span class="mtag">Sharaf</span>
+          <span class="mtag">Balaghoh</span><span class="mtag">Khat</span><span class="mtag">Hiwar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ KEUNGGULAN ══ -->
+<section id="keunggulan">
+  <div class="eyebrow reveal">Mengapa Raihanah?</div>
+  <h2 class="sec-title reveal" style="transition-delay:.1s">Keunggulan yang <em>Membedakan</em></h2>
+  <div class="keu-grid">
+    <div class="keu-card reveal"><div class="keu-num">01</div><div><h4>Dasar Hukum Resmi</h4><p>Berdasarkan Permendikbud 129 Tahun 2014 — legal dan diakui negara.</p></div></div>
+    <div class="keu-card reveal" style="transition-delay:.08s"><div class="keu-num">02</div><div><h4>Ijazah Kesetaraan Diknas RI</h4><p>Mendapatkan ijazah Paket B dan C yang dikeluarkan oleh Diknas Republik Indonesia.</p></div></div>
+    <div class="keu-card reveal"><div class="keu-num">03</div><div><h4>Fokus Agama & Bahasa Arab</h4><p>Kurikulum khusus — tidak terdistraksi mata pelajaran lain.</p></div></div>
+    <div class="keu-card reveal" style="transition-delay:.08s"><div class="keu-num">04</div><div><h4>Alumni Masuk LIPIA & PTI</h4><p>Lulusan kami, Alhamdulillah, berhasil masuk LIPIA Jakarta dan perguruan tinggi Islam lainnya.</p></div></div>
+    <div class="keu-card reveal"><div class="keu-num">05</div><div><h4>Nilai Ujian di Atas Rata-rata</h4><p>Beberapa siswa mendapat nilai di atas rata-rata dalam tes persyaratan masuk perguruan tinggi.</p></div></div>
+    <div class="keu-card reveal" style="transition-delay:.08s"><div class="keu-num">06</div><div><h4>Lingkungan Islami & Kondusif</h4><p>Bebas kenakalan remaja, mendukung akhlak mulia dan karakter unggul siswa.</p></div></div>
+  </div>
+</section>
+
+<!-- ══ PENDAFTARAN ══ -->
+<section id="pendaftaran">
+  <div style="position:relative;z-index:1">
+    <div class="eyebrow lt" style="justify-content:center">Bergabung Bersama Kami</div>
+    <h2 class="sec-title lt reveal" style="text-align:center;max-width:none">Daftar ke <em>Sekolah Raihanah</em></h2>
+    <img class="daftar-logo reveal" src="logo.png" alt="Raihanah Logo" style="transition-delay:.1s">
+    <div class="daftar-arabic reveal" style="transition-delay:.15s">أَهْلاً وَسَهْلاً</div>
+    <p class="reveal" style="position:relative;z-index:1;color:rgba(255,255,255,.42);font-size:.84rem;text-align:center;max-width:360px;margin:5px auto 0;line-height:1.7;transition-delay:.2s">
+      Isi formulir pendaftaran online sesuai jenjang yang kamu pilih. Proses mudah, cepat, dan InsyaAllah berkah! 🤍
+    </p>
+    <div class="daftar-cards">
+      <div class="daftar-card reveal">
+        <div class="dlevel">✦ Jenjang</div>
+        <div class="dtitle">SMP</div>
+        <div class="dsub">Setara Paket B · Ilmu Agama & Bahasa Arab</div>
+        <a href="https://forms.gle/Bp7o8k1cxS1EKbyp8" target="_blank" class="btn-daftar">Daftar SMP →</a>
+      </div>
+      <div class="daftar-card reveal" style="transition-delay:.1s">
+        <div class="dlevel">✦ Jenjang</div>
+        <div class="dtitle">SMA</div>
+        <div class="dsub">Setara Paket C · Ilmu Agama & Bahasa Arab</div>
+        <a href="https://forms.gle/YYkZEXvwufkw69hz5" target="_blank" class="btn-daftar">Daftar SMA →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ KONTAK ══ -->
+<section id="kontak">
+  <div class="eyebrow reveal">Hubungi Kami</div>
+  <h2 class="sec-title reveal" style="transition-delay:.1s">Ada Pertanyaan? <em>Yuk Ngobrol!</em></h2>
+  <p class="sec-desc reveal" style="transition-delay:.2s">Tim admin kami siap membantu. Jangan ragu menghubungi kami lewat WhatsApp atau email.</p>
+  <div class="kontak-grid">
+    <div class="kontak-list reveal" style="transition-delay:.15s">
+      <div class="kontak-item">
+        <div class="kontak-icon">📍</div>
+        <div><div class="kontak-lbl">Alamat Sekolah</div><div class="kontak-val">Perumahan De Botanica, Blok i1<br>Cimahpar, Bogor Utara, Kota Bogor 16155</div></div>
+      </div>
+      <div class="kontak-item">
+        <div class="kontak-icon">📱</div>
+        <div><div class="kontak-lbl">WhatsApp Admin</div><div class="kontak-val"><a href="https://wa.me/6285880699636" target="_blank">0858 8069 9636</a></div></div>
+      </div>
+      <div class="kontak-item">
+        <div class="kontak-icon">✉️</div>
+        <div><div class="kontak-lbl">Email</div><div class="kontak-val"><a href="mailto:raihanahyayasan@gmail.com">raihanahyayasan@gmail.com</a></div></div>
+      </div>
+      <div class="kontak-item">
+        <div class="kontak-icon">🏛️</div>
+        <div><div class="kontak-lbl">Penyelenggara</div><div class="kontak-val">Yayasan Pengembangan Pendidikan Keluarga Raihanah<br><span style="font-size:.74rem;color:var(--muted);font-weight:400">Akta Notaris Azhari, SH – No. 3, 14 Juni 2010</span></div></div>
+      </div>
+    </div>
+    <div class="map-box reveal" style="transition-delay:.2s">
+      <div style="font-size:2.6rem">📍</div>
+      <div>
+        <h4>Sekolah Raihanah</h4>
+        <p>Perumahan De Botanica, Blok i1<br>Cimahpar, Bogor Utara, Kota Bogor</p>
+        <a href="https://maps.google.com/?q=Perumahan+De+Botanica+Cimahpar+Bogor+Utara" target="_blank">Buka di Google Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <img class="footer-logo" src="logo.png" alt="Raihanah Logo">
+      <div class="footer-brand-name">Sekolah Raihanah</div>
+      <div class="footer-tag">Homeschooling Islami setingkat SMP & SMA, berfokus pada Ilmu Agama Islam dan Bahasa Arab.</div>
+    </div>
+    <div class="fcol">
+      <h5>Menu</h5>
+      <ul>
+        <li><a href="#tentang">Tentang Kami</a></li>
+        <li><a href="#visimisi">Visi & Misi</a></li>
+        <li><a href="#program">Program</a></li>
+        <li><a href="#jadwal">Jadwal Belajar</a></li>
+        <li><a href="#keunggulan">Keunggulan</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h5>Pendaftaran</h5>
+      <ul>
+        <li><a href="https://forms.gle/Bp7o8k1cxS1EKbyp8" target="_blank">Daftar Jenjang SMP</a></li>
+        <li><a href="https://forms.gle/YYkZEXvwufkw69hz5" target="_blank">Daftar Jenjang SMA</a></li>
+        <li><a href="#kontak">Hubungi Admin</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h5>Kontak</h5>
+      <ul>
+        <li><a href="https://wa.me/6285880699636">WhatsApp Admin</a></li>
+        <li><a href="mailto:raihanahyayasan@gmail.com">Email Yayasan</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Sekolah Raihanah — Yayasan Pengembangan Pendidikan Keluarga Raihanah. All rights reserved.</div>
+    <div class="footer-mudir">Mudir: Ust. Muhammad Syaifullah Maslul, Lc. MA<br><span style="font-size:.66rem;opacity:.6">Alumni LIPIA Jakarta</span></div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6285880699636" target="_blank" title="Chat Admin">💬</a>
+
+<script>
+  function toggleNav(){document.getElementById('mobileNav').classList.toggle('open')}
+
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})
+  },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  document.addEventListener('click',e=>{
+    const nav=document.getElementById('mobileNav');
+    if(nav.classList.contains('open')&&!nav.contains(e.target)&&!e.target.closest('.hamburger'))nav.classList.remove('open');
+  });
+</script>
+</body>
+</html>
